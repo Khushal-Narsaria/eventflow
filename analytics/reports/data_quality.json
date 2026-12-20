@@ -1,0 +1,19 @@
+{
+  "dataset_version": "cf372b6e2280",
+  "data_source": "synthetic",
+  "generator_seed": 42,
+  "cutoff_hours": 24,
+  "quality": {
+    "events_missing_location_type": 25,
+    "events_capacity_suspect": 3,
+    "registrations_duplicates_removed": 0,
+    "checkins_duplicates_removed": 192,
+    "registrations_orphans_removed": 0,
+    "checkins_orphans_removed": 5,
+    "registrations_invalid_transitions_removed": 6,
+    "checkins_invalid_removed": 0,
+    "events_rows": 648,
+    "registrations_rows": 76975,
+    "checkins_rows": 38386
+  }
+}

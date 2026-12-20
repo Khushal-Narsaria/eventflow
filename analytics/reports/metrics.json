@@ -1,0 +1,467 @@
+{
+  "version": "demo-v1",
+  "dataset_version": "cf372b6e2280",
+  "data_source": "synthetic",
+  "cutoff_hours": 24,
+  "data_quality": {
+    "events_missing_location_type": 25,
+    "events_capacity_suspect": 3,
+    "registrations_duplicates_removed": 0,
+    "checkins_duplicates_removed": 192,
+    "registrations_orphans_removed": 0,
+    "checkins_orphans_removed": 5,
+    "registrations_invalid_transitions_removed": 6,
+    "checkins_invalid_removed": 0,
+    "events_rows": 648,
+    "registrations_rows": 76975,
+    "checkins_rows": 38386
+  },
+  "task_a": {
+    "selected_model": "random_forest",
+    "train_events": 451,
+    "validation_events": 97,
+    "test_events": 97,
+    "training_cutoff": "2026-09-03T13:00:00+00:00",
+    "purged_before_validation": 1,
+    "purged_before_test": 0,
+    "best_params": {
+      "ridge": {
+        "alpha": 1.0
+      },
+      "random_forest": {
+        "min_samples_leaf": 5,
+        "max_features": 1.0
+      }
+    },
+    "validation_mae": {
+      "ridge": 7.075034568998041,
+      "random_forest": 6.798247742787864,
+      "baseline": 6.411940697943776
+    },
+    "test": {
+      "baseline": {
+        "mae": 7.6386527415822485,
+        "rmse": 12.43653573911845,
+        "wape": 0.12285679256068283,
+        "bias": -3.0460330827746187,
+        "n_events": 97
+      },
+      "ridge": {
+        "mae": 7.165206127489444,
+        "rmse": 11.75193651898195,
+        "wape": 0.11524208163927642,
+        "bias": -1.625104256064427,
+        "n_events": 97
+      },
+      "random_forest": {
+        "mae": 7.465814769337547,
+        "rmse": 11.601105436026252,
+        "wape": 0.12007694124121077,
+        "bias": -1.6378036396935938,
+        "n_events": 97
+      }
+    },
+    "paired_vs_baseline": {
+      "ridge": {
+        "mean_mae_improvement": 0.4734466140928021,
+        "improvement_ci95": [
+          -0.47985376642407684,
+          1.392457864667368
+        ],
+        "model_mae_ci95": [
+          5.4581304029088855,
+          9.195923673658791
+        ],
+        "events_better": 50,
+        "events_worse": 47,
+        "events_tied": 0,
+        "n_boot": 2000
+      },
+      "random_forest": {
+        "mean_mae_improvement": 0.1728379722446997,
+        "improvement_ci95": [
+          -0.9773898991849622,
+          1.3543940439919318
+        ],
+        "model_mae_ci95": [
+          5.832848482352233,
+          9.404483533197606
+        ],
+        "events_better": 52,
+        "events_worse": 45,
+        "events_tied": 0,
+        "n_boot": 2000
+      }
+    },
+    "interval": {
+      "method": "split-conformal 80% (time-ordered validation residuals, scaled by sqrt(prediction+1))",
+      "nominal": 0.8,
+      "q": 1.317332493068286,
+      "test_coverage": 0.7835051546391752,
+      "validated": true
+    },
+    "permutation_importance": [
+      {
+        "feature": "expected_from_history",
+        "mae_increase": 33.90892081338968,
+        "std": 2.9269785701432753
+      },
+      {
+        "feature": "confirmed_as_of",
+        "mae_increase": 18.74740986509651,
+        "std": 2.3734552647972147
+      },
+      {
+        "feature": "location_type",
+        "mae_increase": 0.10582888640320628,
+        "std": 0.10315809835700843
+      },
+      {
+        "feature": "days_open",
+        "mae_increase": 0.06877550199372165,
+        "std": 0.08181657001797177
+      },
+      {
+        "feature": "hist_show_rate_category",
+        "mae_increase": 0.049788457438807,
+        "std": 0.05467732422537164
+      },
+      {
+        "feature": "median_lead_days",
+        "mae_increase": 0.04496320846688193,
+        "std": 0.11605676860375225
+      },
+      {
+        "feature": "registration_velocity_7d",
+        "mae_increase": 0.036774028211692976,
+        "std": 0.036836555892884086
+      },
+      {
+        "feature": "day_of_week",
+        "mae_increase": 0.013767933797418853,
+        "std": 0.008654767065064175
+      },
+      {
+        "feature": "hist_events_category",
+        "mae_increase": 0.007903564667592988,
+        "std": 0.008936160701016362
+      },
+      {
+        "feature": "category",
+        "mae_increase": 0.004995003108001317,
+        "std": 0.00739403512311205
+      },
+      {
+        "feature": "hist_show_rate_all",
+        "mae_increase": 0.0038685040726302855,
+        "std": 0.025612026956467655
+      },
+      {
+        "feature": "is_weekend",
+        "mae_increase": 0.0037919312669954853,
+        "std": 0.013529858524803075
+      },
+      {
+        "feature": "start_hour",
+        "mae_increase": 0.0032330931811084263,
+        "std": 0.01843163998037573
+      },
+      {
+        "feature": "fill_ratio",
+        "mae_increase": -0.0022423116820299515,
+        "std": 0.05202639899703076
+      },
+      {
+        "feature": "capacity",
+        "mae_increase": -0.003916310117087774,
+        "std": 0.011884747473190634
+      },
+      {
+        "feature": "regs_last_7d",
+        "mae_increase": -0.02033286733647306,
+        "std": 0.025116753303322865
+      },
+      {
+        "feature": "waitlisted_as_of",
+        "mae_increase": -0.020742510518814726,
+        "std": 0.007397870645814215
+      },
+      {
+        "feature": "registrations_as_of",
+        "mae_increase": -0.026312352877141267,
+        "std": 0.035443968252847353
+      },
+      {
+        "feature": "cancelled_as_of",
+        "mae_increase": -0.18481487465523272,
+        "std": 0.04132789346905099
+      }
+    ],
+    "ridge_coefficients": [
+      {
+        "feature": "expected_from_history",
+        "coefficient": 32.80781861888579
+      },
+      {
+        "feature": "confirmed_as_of",
+        "coefficient": 16.3353677125626
+      },
+      {
+        "feature": "registrations_as_of",
+        "coefficient": 9.676187013867926
+      },
+      {
+        "feature": "waitlisted_as_of",
+        "coefficient": -8.250318946532076
+      },
+      {
+        "feature": "location_type_ONLINE",
+        "coefficient": -7.841396220165964
+      },
+      {
+        "feature": "category_WORKSHOP",
+        "coefficient": 6.3537598346637605
+      },
+      {
+        "feature": "category_CAREER_FAIR",
+        "coefficient": -6.219904163736161
+      },
+      {
+        "feature": "category_MEETUP",
+        "coefficient": -5.884746302066232
+      },
+      {
+        "feature": "category_SPORTS",
+        "coefficient": 5.2498434010393495
+      },
+      {
+        "feature": "regs_last_7d",
+        "coefficient": 4.212255517322269
+      },
+      {
+        "feature": "registration_velocity_7d",
+        "coefficient": 4.21225551731922
+      },
+      {
+        "feature": "location_type_IN_PERSON",
+        "coefficient": 4.155686725613331
+      },
+      {
+        "feature": "category_SEMINAR",
+        "coefficient": -3.896324890758066
+      },
+      {
+        "feature": "location_type_UNKNOWN",
+        "coefficient": 3.579580445669013
+      },
+      {
+        "feature": "category_CONFERENCE",
+        "coefficient": 3.515072816011201
+      }
+    ],
+    "monitoring": {
+      "by_category": [
+        {
+          "category": "CAREER_FAIR",
+          "n": 12,
+          "baseline_mae": 18.035,
+          "model_mae": 18.24,
+          "model_bias": 0.248
+        },
+        {
+          "category": "CONFERENCE",
+          "n": 5,
+          "baseline_mae": 12.894,
+          "model_mae": 14.08,
+          "model_bias": -10.204
+        },
+        {
+          "category": "CULTURAL",
+          "n": 11,
+          "baseline_mae": 17.371,
+          "model_mae": 16.264,
+          "model_bias": -9.96
+        },
+        {
+          "category": "MEETUP",
+          "n": 20,
+          "baseline_mae": 3.289,
+          "model_mae": 3.229,
+          "model_bias": -0.995
+        },
+        {
+          "category": "SEMINAR",
+          "n": 17,
+          "baseline_mae": 6.502,
+          "model_mae": 5.773,
+          "model_bias": 3.015
+        },
+        {
+          "category": "SPORTS",
+          "n": 6,
+          "baseline_mae": 3.089,
+          "model_mae": 2.958,
+          "model_bias": -2.662
+        },
+        {
+          "category": "WORKSHOP",
+          "n": 26,
+          "baseline_mae": 2.851,
+          "model_mae": 2.905,
+          "model_bias": -0.64
+        }
+      ],
+      "by_month": [
+        {
+          "month": "2026-09",
+          "n": 32,
+          "model_mae": 6.192,
+          "model_bias": -2.309
+        },
+        {
+          "month": "2026-10",
+          "n": 38,
+          "model_mae": 7.706,
+          "model_bias": -2.321
+        },
+        {
+          "month": "2026-11",
+          "n": 27,
+          "model_mae": 8.637,
+          "model_bias": 0.12
+        }
+      ],
+      "feature_drift_psi": {
+        "confirmed_as_of": 0.0996,
+        "waitlisted_as_of": 0.0058,
+        "registrations_as_of": 0.0708,
+        "cancelled_as_of": 0.0894,
+        "regs_last_7d": 0.0343,
+        "registration_velocity_7d": 0.0343,
+        "median_lead_days": 0.1088,
+        "capacity": 0.0691,
+        "fill_ratio": 0.0649,
+        "days_open": 0.1229,
+        "start_hour": 0.0974,
+        "is_weekend": 0.0,
+        "hist_show_rate_category": 0.8581,
+        "hist_show_rate_all": 5.1664,
+        "hist_events_category": 4.7764,
+        "expected_from_history": 0.0827
+      }
+    }
+  },
+  "task_b": {
+    "rows": {
+      "train": 40990,
+      "validation": 8894,
+      "test": 9240
+    },
+    "selected_model": "logistic",
+    "models": {
+      "logistic": {
+        "validation": {
+          "threshold": 0.2958,
+          "precision": 0.3889894029464978,
+          "recall": 0.9132281553398058,
+          "f1": 0.5455863694036615,
+          "pr_auc": 0.4524584247891875,
+          "brier": 0.2278711986677273,
+          "base_rate": 0.37058691252529796,
+          "n": 8894
+        },
+        "test": {
+          "threshold": 0.2958,
+          "precision": 0.38067506536724505,
+          "recall": 0.9495997628224133,
+          "f1": 0.5434801052006448,
+          "pr_auc": 0.47374758420203544,
+          "brier": 0.2237468192875127,
+          "base_rate": 0.36504329004329006,
+          "n": 9240
+        }
+      },
+      "gradient_boosting": {
+        "validation": {
+          "threshold": 0.2717,
+          "precision": 0.38410186673259983,
+          "recall": 0.9426577669902912,
+          "f1": 0.5458058849363198,
+          "pr_auc": 0.45042780906482993,
+          "brier": 0.22835308630036086,
+          "base_rate": 0.37058691252529796,
+          "n": 8894
+        },
+        "test": {
+          "threshold": 0.2717,
+          "precision": 0.37776463630987583,
+          "recall": 0.9469315149718351,
+          "f1": 0.5400743997294555,
+          "pr_auc": 0.4602933942750609,
+          "brier": 0.22536544201425598,
+          "base_rate": 0.36504329004329006,
+          "n": 9240
+        }
+      }
+    },
+    "calibration_test": [
+      {
+        "mean_predicted": 0.2650547651281189,
+        "observed_rate": 0.20887445887445888,
+        "n": 924
+      },
+      {
+        "mean_predicted": 0.31661950184207677,
+        "observed_rate": 0.2748917748917749,
+        "n": 924
+      },
+      {
+        "mean_predicted": 0.34084883274007144,
+        "observed_rate": 0.2911255411255411,
+        "n": 924
+      },
+      {
+        "mean_predicted": 0.36128505509353087,
+        "observed_rate": 0.3106060606060606,
+        "n": 924
+      },
+      {
+        "mean_predicted": 0.38185308077361646,
+        "observed_rate": 0.35173160173160173,
+        "n": 924
+      },
+      {
+        "mean_predicted": 0.4027976115941625,
+        "observed_rate": 0.3658008658008658,
+        "n": 924
+      },
+      {
+        "mean_predicted": 0.4252793068723169,
+        "observed_rate": 0.38961038961038963,
+        "n": 924
+      },
+      {
+        "mean_predicted": 0.45235811797452197,
+        "observed_rate": 0.4199134199134199,
+        "n": 924
+      },
+      {
+        "mean_predicted": 0.48612384079560156,
+        "observed_rate": 0.487012987012987,
+        "n": 924
+      },
+      {
+        "mean_predicted": 0.5537423387290002,
+        "observed_rate": 0.5508658008658008,
+        "n": 924
+      }
+    ],
+    "event_level_no_show": {
+      "mae": 6.635695188929316,
+      "rmse": 10.617639131092561,
+      "wape": 0.19082787824670727,
+      "bias": 3.1961784043891592,
+      "n_events": 97
+    }
+  }
+}
