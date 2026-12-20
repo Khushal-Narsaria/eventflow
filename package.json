@@ -1,0 +1,42 @@
+{
+  "name": "eventflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EventFlow - full-stack event registration & access management system",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,worker,web -c cyan,magenta,green \"npm:dev:api\" \"npm:dev:worker\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w @eventflow/api",
+    "dev:worker": "npm run dev -w @eventflow/worker",
+    "dev:web": "npm run dev -w @eventflow/web",
+    "start:api": "npm run start -w @eventflow/api",
+    "start:worker": "npm run start -w @eventflow/worker",
+    "build": "npm run build -w @eventflow/web",
+    "db:migrate": "node database/migrate.js",
+    "db:seed": "node database/seeds/seed.js",
+    "db:forecast": "cd analytics && .venv/bin/python -m src.train --publish-mysql",
+    "lint": "eslint .",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "vitest run --config vitest.config.js",
+    "test:integration": "vitest run --config tests/integration/vitest.config.js",
+    "test:e2e": "playwright test --config tests/e2e/playwright.config.js",
+    "test:load": "node tests/load/run-load.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@playwright/test": "^1.49.1",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^15.14.0",
+    "supertest": "^7.0.0",
+    "vitest": "^2.1.8"
+  }
+}
