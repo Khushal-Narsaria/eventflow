@@ -1,0 +1,23 @@
+{
+  "name": "@eventflow/worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@eventflow/api": "1.0.0",
+    "@eventflow/shared": "1.0.0",
+    "@socket.io/redis-emitter": "^5.1.0",
+    "bullmq": "^5.34.0",
+    "ioredis": "^5.4.2",
+    "nodemailer": "^6.9.16",
+    "pino": "^9.6.0"
+  }
+}
