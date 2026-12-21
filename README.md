@@ -1,4 +1,8 @@
-# EventFlow
+# EventFlow · Event registration and check-in
+
+[Local setup](#local-setup) · [What it guarantees](#what-it-guarantees) · [Portfolio](https://khushal-narsaria.github.io/)
+
+What happens when two people claim the last seat? Follow the registration and cancellation flow to see how capacity, waitlist order and ticket validity stay consistent.
 
 **Event registration & access management system.** Organizations publish capacity-limited events, participants register or join a FIFO waitlist, receive QR tickets, and check-in staff admit each ticket exactly once. Organizers get live occupancy, SQL-backed dashboards and an optional, clearly labeled attendance forecast.
 
