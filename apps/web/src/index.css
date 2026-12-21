@@ -14,3 +14,12 @@
   .table-th { @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
   .table-td { @apply px-3 py-2 text-sm text-slate-700; }
 }
+
+.event-intro h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;line-height:1.1}
+form[role=search]{align-items:end;padding:20px;box-shadow:0 5px 14px #16204808}
+.event-card{border-radius:14px;box-shadow:0 4px 15px #14204306;min-width:0;overflow-wrap:anywhere}
+.event-date{font-size:14px;font-weight:550;margin:1rem 0 .35rem;color:#314564}
+.event-card h2{font-size:21px;line-height:1.3;letter-spacing:-.025em}
+.event-card>div:last-child{border-top:1px solid #e2e8f0;margin-top:18px;gap:10px;flex-wrap:wrap}
+.event-card:focus-within,.event-card:hover{border-color:#7183af}
+@media(min-width:640px) and (max-width:960px){form[role=search]{grid-template-columns:repeat(2,minmax(0,1fr))}}
