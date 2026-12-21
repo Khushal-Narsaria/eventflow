@@ -44,7 +44,7 @@ export function PublicEventsPage() {
 
   return (
     <div>
-      <PageHeader title="Upcoming events" subtitle="Browse published events, check availability and register." />
+      <div className="event-intro"><PageHeader title="Upcoming events" subtitle="Filter by date or category, then check how many seats are left." /></div>
       <form
         className="card mb-6 grid gap-3 p-4 sm:grid-cols-5"
         onSubmit={(e) => {
@@ -100,14 +100,14 @@ export function PublicEventsPage() {
         <>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {events.map((e) => (
-              <li key={e.id} className="card flex flex-col p-5">
+              <li key={e.id} className="event-card card flex flex-col p-5">
                 <span className="text-xs font-semibold uppercase tracking-wide text-brand-700">{CATEGORY_LABELS[e.category]}</span>
                 <h2 className="mt-1 text-lg font-semibold">
                   <Link to={`/events/${e.id}`} className="hover:underline">{e.title}</Link>
                 </h2>
-                <p className="mt-1 text-sm text-slate-600">{formatInZone(e.starts_at, e.timezone)}</p>
+                <time className="event-date" dateTime={e.starts_at}>{formatInZone(e.starts_at, e.timezone)}</time>
                 <p className="text-sm text-slate-500">{e.location || e.location_type.replace('_', ' ').toLowerCase()}</p>
-                <p className="mt-1 text-xs text-slate-400">{e.org_name}</p>
+                <p className="mt-1 text-xs text-slate-600">{e.org_name}</p>
                 <div className="mt-auto flex items-end justify-between pt-4">
                   <div className="flex flex-col">
                     <Availability event={e} />
